@@ -325,3 +325,4 @@ footer a { color: var(--cyan); }
 @media (max-width: 820px) { .more-video .mv { grid-template-columns: 1fr; } }
 .ml-foot { font-size: 13px; line-height: 1.55; margin: 8px 0 28px; padding-top: 14px; border-top: 1px solid var(--line); }
 .ml-foot p { margin: 0 0 6px; }
+.ml-fig { margin: 18px 0; } .ml-fig img { width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); display: block; } .ml-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }

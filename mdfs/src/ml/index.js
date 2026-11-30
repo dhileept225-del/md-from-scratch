@@ -12,7 +12,7 @@ export const mlParts = [
   {
     key: 'M1', title: 'Learning, by hand', blurb: 'Least squares, a tiny neural network, backpropagation and forces, all on the argon dimer.',
     pages: [
-      { id: 'least-squares', title: 'Fitting is learning: least squares' },
+      { id: 'least-squares', title: 'Fitting is learning: least squares', ready: true },
       { id: 'overfitting', title: 'Overfitting, training and test sets' },
       { id: 'neuron', title: 'A neuron and a tiny network' },
       { id: 'backprop', title: 'Gradient descent and backpropagation' },

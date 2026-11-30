@@ -2,5 +2,6 @@
 import costLadder from './cost-ladder.js';
 import history from './history.js';
 import invariances from './invariances.js';
+import leastSquares from './least-squares.js';
 
-export const mlPages = { 'cost-ladder': costLadder, history, invariances };
+export const mlPages = { 'cost-ladder': costLadder, history, invariances, 'least-squares': leastSquares };
