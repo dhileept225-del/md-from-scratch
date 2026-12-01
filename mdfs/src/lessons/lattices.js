@@ -23,7 +23,20 @@ export default {
   <li><b>Face-centred cubic (FCC):</b> 4 atoms per cell (8 corners × ⅛ + 6 faces × ½). This is the crystal LJ atoms actually form, and the closest packing. It is the usual choice, so N = 4n³: 32, 108, 256, 500, 864…</li>
 </ul>
 <p>The <b>density</b> fixes the box: for N atoms at number density ρ, the box length is L = (N/ρ)<sup>1/3</sup>. Then we give the atoms velocities (Lesson 2.3) and let them run. At a liquid temperature the crystal <b>melts</b> within a few picoseconds, and from then on it has no memory of its start.</p>
-<p>For molecules such as water or ions in a solvent, place each molecule on a grid point with a <b>random orientation</b>, or use a packing tool such as Packmol. Then run an <b>energy minimisation</b> to remove any remaining close contacts before MD.</p>
+<p><b>Molecules: Packmol.</b> For water, electrolytes, ionic liquids or mixtures, people today rarely build a lattice by hand. They use <b>Packmol</b> (Martínez et al., J. Comput. Chem. 2009), which places the molecules at random positions and orientations inside the box, then moves them until no two atoms from different molecules are closer than a <b>tolerance</b>, usually 2.0 Å. You give it one structure file per molecule type, how many of each, and the region:</p>
+<pre class="pseudo">tolerance 2.0
+filetype pdb
+output mixture.pdb
+pbc 0. 0. 0. 40. 40. 40.
+structure water.pdb
+  number 800
+  inside box 0. 0. 0. 40. 40. 40.
+end structure
+structure ethanol.pdb
+  number 200
+  inside box 0. 0. 0. 40. 40. 40.
+end structure</pre>
+<p>Run it with <code>packmol &lt; mix.inp</code>. Two cautions. Older Packmol versions do not know about periodic images, so molecules near opposite faces can overlap across the boundary: either use the <code>pbc</code> line (Packmol 20.15 or later, as above), or pack into a box about 2 Å smaller than the simulation box. And a tolerance of 2 Å is not an equilibrium structure: always follow with an <b>energy minimisation</b> and a short equilibration (often at constant pressure, so the density can settle) before production MD.</p>
 <div class="callout"><b>Key idea.</b> The start does not have to look like the final liquid. It only has to be safe: no overlaps, and a sensible density. Equilibration does the rest.</div>`,
 
   algorithm: `
