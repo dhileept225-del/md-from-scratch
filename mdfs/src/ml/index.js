@@ -14,7 +14,7 @@ export const mlParts = [
     pages: [
       { id: 'least-squares', title: 'Fitting is learning: least squares', ready: true },
       { id: 'overfitting', title: 'Overfitting, training and test sets', ready: true },
-      { id: 'neuron', title: 'A neuron and a tiny network' },
+      { id: 'neuron', title: 'A neuron and a tiny network', ready: true },
       { id: 'backprop', title: 'Gradient descent and backpropagation' },
       { id: 'forces-slope', title: 'Forces are the slope of the energy' },
       { id: 'energy-force-training', title: 'Training on energies and forces' },

@@ -4,5 +4,6 @@ import history from './history.js';
 import invariances from './invariances.js';
 import leastSquares from './least-squares.js';
 import overfitting from './overfitting.js';
+import neuron from './neuron.js';
 
-export const mlPages = { 'cost-ladder': costLadder, history, invariances, 'least-squares': leastSquares, overfitting };
+export const mlPages = { 'cost-ladder': costLadder, history, invariances, 'least-squares': leastSquares, overfitting, neuron };
