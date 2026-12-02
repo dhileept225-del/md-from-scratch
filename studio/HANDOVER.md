@@ -20,10 +20,10 @@ Paste this to start a new chat:
   second video at the bottom (`moreVideos` field): "SHAKE for 2 fs, HMR for 4 fs".
 - **LAMMPS** (`mdfs/src/research/`): complete, 74 pages.
 - **ML potentials from scratch** (`mdfs/src/ml/`, list in `index.js`, pages registered in `pages.js`; `ready: true` publishes a page).
-  Done: M0.1 cost-ladder, M0.2 history, M0.3 invariances, M1.1 least-squares, M1.2 overfitting, M1.3 neuron.
-  **Next: M1.4 "Gradient descent and backpropagation"** (plan row: one backprop step of the 1-2-1 network from M1.3, every
-  derivative written out; watch the loss fall; NumPy training loop). The full 42-page plan is the user's PDF (not in this public repo): ask him to attach it.
-- **LinkedIn posts** written for lessons 1.3, 1.4, 1.5, 1.6, 2.1, 2.2. Next: 2.3 (Maxwell–Boltzmann). Style: hook line, "Lesson X.Y
+  Done: M0.1 cost-ladder, M0.2 history, M0.3 invariances, M1.1 least-squares, M1.2 overfitting, M1.3 neuron, M1.4 backprop.
+  **Next: M1.5 "Forces are the slope of the energy"** (plan row: F = −dE/dr of the trained network by the chain rule;
+  check by finite difference; energy curve with its slope; PyTorch autograd). The full 42-page plan is the user's PDF (not in this public repo): ask him to attach it.
+- **LinkedIn posts** written for lessons 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3. Next: 2.4 (Periodic boundary conditions). Style: hook line, "Lesson X.Y
   of MD from Scratch", short explanation, emoji bullets, link to the lesson page, "Next: …", hashtags.
 
 ## ML page format (follow exactly)

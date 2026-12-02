@@ -93,3 +93,4 @@
 - 2026-12-01: ML M1.2 overfitting live (test RMSE deg2 0.273, deg4 0.160, deg8 0.617 meV; GIF overfitting.gif).
 - 2026-12-01: Handover: studio/ (HANDOVER.md, NOTES.md, video engine, ml-checks, cleanserve.py) committed so a new chat can continue.
 - 2026-12-01: ML M1.3 neuron live (1-2-1 tanh net, reduced LJ units; w=(-10.5,2) b=(10,-1.8) v=(2.9,2) c=0.9 from grid + least squares; E(1.2)=-0.89408 vs LJ -0.89097; RMSE 0.0109 ε on 1-2.5; min 1.121, -1.006; 7 sliders + hidden-output chart; inline SVG diagram; checks studio/ml-checks/m13).
+- 2026-12-02: ML M1.4 backprop live (hand step at x=1.2 from M1.3 start weights, η=0.1: L 1.12484→0.16894, all 7 grads FD-checked; sim: full-batch GD on 31 pts, η slider, log-log loss plot; η=0.2: 0.0248 ε @20k, 0.0027 @200k (sim matches NumPy); 0.3–0.4 bounces, ≥0.45 blows up; checks studio/ml-checks/m14). LinkedIn post 2.3 written.
