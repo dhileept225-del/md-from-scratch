@@ -254,15 +254,19 @@ function home() {
   cleanup.push(mountLJ(document.getElementById('hero-sim'), { mini: true }));
 }
 
+function videoEmbed(v, title) {
+  const abs = p => p && !/^(\/|https?:)/.test(p) ? '/' + p : p;
+  return v.youtube
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&modestbranding=1&playsinline=1" title="${esc(title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+    : `<video src="${abs(v.mp4)}" poster="${abs(v.poster) || ''}" controls playsinline preload="metadata"></video>`;
+}
+
 function lessonPage(id) {
   const meta = allLessons.find(l => l.id === id), L = lessons[id];
   if (!meta || !L) return notFound();
   const idx = allLessons.indexOf(meta), prev = allLessons[idx - 1], next = allLessons[idx + 1];
   if (L.lab) return labPage(meta, L, prev, next);
-  const v = L.video, abs = p => p && !/^(\/|https?:)/.test(p) ? '/' + p : p;
-  const video = v.youtube
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&modestbranding=1&playsinline=1" title="${esc(meta.title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
-    : `<video src="${abs(v.mp4)}" poster="${abs(v.poster) || ''}" controls playsinline preload="metadata"></video>`;
+  const video = videoEmbed(L.video, meta.title);
   const navLink = (l, dir) => !l ? '<span></span>' : l.ready
     ? `<a class="pn ${dir}" href="/lessons/${l.id}"><small>${dir === 'prev' ? '← Previous' : 'Next →'}</small>${l.num} ${l.title}</a>`
     : `<div class="pn ${dir} off"><small>${dir === 'prev' ? '← Previous' : 'Next · coming soon'}</small>${l.num} ${l.title}</div>`;
@@ -355,14 +359,13 @@ function labPage(meta, L, prev, next) {
     : `<div class="pn ${dir} off"><small>${dir === 'prev' ? '← Previous' : 'Next · coming soon'}</small>${l.num} ${l.title}</div>`;
   app.innerHTML = `
   <nav class="crumb"><a href="/">Home</a> / <a href="/lessons">Chapter ${meta.chapter}</a> / ${meta.num}</nav>
-  <section class="block lab-top">
+  ${(intro => L.video ? `<section class="lesson-top"><div class="video">${videoEmbed(L.video, meta.title)}</div><div class="intro">${intro}</div></section>` : `<section class="block lab-top">${intro}</section>`)(`
     <p class="eyebrow">Lab ${meta.num} · ${L.minutes} min ${badge('lab')}</p>
     <h1>${meta.title}</h1>
     <p class="lead">${L.summary}</p>
     <h4>In this lab</h4>
     <ul class="learn">${L.learn.map(x => `<li>${x}</li>`).join('')}</ul>
-    <p class="muted small">You need only a calculator (or the Python check at the end). Every number on this page is printed by that script.</p>
-  </section>
+    <p class="muted small">You need only a calculator (or the Python check at the end). Every number on this page is printed by that script.</p>`)}
   <section class="block lab-setup prose"><h2>The setup</h2>${L.setup}</section>
   ${L.steps.map((st, i) => `
   <section class="block lab-step prose" id="step-${i + 1}">

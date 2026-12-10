@@ -6,6 +6,8 @@ const head = c => `<tr>${c.map(x => `<th>${x}</th>`).join('')}</tr>`;
 export default {
   id: 'lab-building',
   lab: true,
+  // VIDEO: paste your YouTube video ID here (the part after "watch?v="). Empty = local MP4.
+  video: { youtube: '', mp4: 'videos/lab-building.mp4', poster: 'videos/lab-building.jpg' },
   summary: 'Before the first time step, a simulation needs units, starting positions, starting velocities and a periodic box, plus rules for which pairs to compute. We build a 9-atom system by hand and let the numbers show why each of these choices is made, and what goes wrong without it.',
   minutes: 30,
   sim: 'lab2',

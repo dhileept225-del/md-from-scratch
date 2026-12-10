@@ -50,6 +50,7 @@ any of hand/algorithm/maths/code may be omitted (tabs hide; one tab shows as a h
 - Put the mp4 + jpg in `mdfs/public/videos/`; reference from the lesson's `video` (or `moreVideos`) field.
 - Style: navy/cyan/coral/amber, ≤ 8 words per caption, end card "Follow for more / Thummuru Dhileep / Okayama University".
 - Every number in a video comes from a real calculation (e.g. `studio/ml-checks/hmr/sim.py` for the HMR video).
+- Labs can have a video too (`video` field in the lab file; shown beside the intro). First one: 2.7 lab-building (`src/lb_main.js`, numbers in `studio/ml-checks/video-lab-building/`).
 - `studio/video/parts/` holds the shared pieces older videos were assembled from (were in /tmp).
 
 ## Environment notes
