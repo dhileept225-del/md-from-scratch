@@ -23,7 +23,7 @@ Paste this to start a new chat:
   Done: M0.1 cost-ladder, M0.2 history, M0.3 invariances, M1.1 least-squares, M1.2 overfitting, M1.3 neuron, M1.4 backprop.
   **Next: M1.5 "Forces are the slope of the energy"** (plan row: F = −dE/dr of the trained network by the chain rule;
   check by finite difference; energy curve with its slope; PyTorch autograd). The full 42-page plan is the user's PDF (not in this public repo): ask him to attach it.
-- **LinkedIn posts** written for lessons 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7. Next: 2.8 (Lab: packing and equilibrating a liquid). Dhileep wants plain explanations and analogies, not jargon. Style: hook line, "Lesson X.Y
+- **LinkedIn posts** written for lessons 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8. Next: 3.1 (What temperature means in MD). Dhileep wants plain explanations and analogies, not jargon. Style: hook line, "Lesson X.Y
   of MD from Scratch", short explanation, emoji bullets, link to the lesson page, "Next: …", hashtags.
 
 ## ML page format (follow exactly)
