@@ -6,6 +6,8 @@ const head = c => `<tr>${c.map(x => `<th>${x}</th>`).join('')}</tr>`;
 export default {
   id: 'lab-packing',
   lab: true,
+  // VIDEO: paste your YouTube video ID here (the part after "watch?v="). Empty = local MP4.
+  video: { youtube: '', mp4: 'videos/lab-packing.mp4', poster: 'videos/lab-packing.jpg' },
   summary: 'Lab 2.7 started from a neat lattice of 9 atoms. A real project starts from a target density and a few hundred or thousand molecules that must be put in a box without overlapping, relaxed, heated and equilibrated before anything is measured. We do every stage for 256 Lennard-Jones atoms (liquid argon): box size from the density, random insertion and why it fails, steepest descent by hand, NVT and NPT, and three tests that tell you when the system is ready.',
   minutes: 35,
   sim: 'lab16',
